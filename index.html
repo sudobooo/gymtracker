@@ -1,4 +1,4 @@
-<!-- GYM TRACKER v3.1 -->
+<!-- GYM TRACKER v3.2 -->
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -171,27 +171,11 @@ g_never:["Never synced","Mai sincronizzato"],
 g_last:["Last sync: {0}","Ultima sincronizzazione: {0}"],
 g_err:["Error: {0}","Errore: {0}"],
 g_busy:["Syncing…","Sincronizzazione…"],
-g_help:["Setup (once): 1) console.cloud.google.com, new project, enable \"Google Drive API\" and \"Google Calendar API\". 2) OAuth consent screen: External, add your Gmail as test user. 3) Credentials, OAuth client ID, Web application, Authorized JavaScript origins = your GitHub Pages address (https://USER.github.io). 4) Paste the Client ID here. Data goes to your Drive, folder \"Gym Tracker\".","Configurazione (una volta): 1) console.cloud.google.com, nuovo progetto, abilita \"Google Drive API\" e \"Google Calendar API\". 2) Schermata consenso OAuth: Esterno, aggiungi la tua Gmail come utente di test. 3) Credenziali, ID client OAuth, Applicazione web, Origini JavaScript autorizzate = indirizzo GitHub Pages (https://USER.github.io). 4) Incolla qui il Client ID. I dati vanno nel tuo Drive, cartella \"Gym Tracker\"."],
+g_help:["Setup (once): 1) console.cloud.google.com, new project, enable \"Google Drive API\". 2) OAuth consent screen: External, add your Gmail as test user. 3) Credentials, OAuth client ID, Web application, Authorized JavaScript origins = your GitHub Pages address (https://USER.github.io). 4) Paste the Client ID here. Data goes to your Drive, folder \"Gym Tracker\".","Configurazione (una volta): 1) console.cloud.google.com, nuovo progetto, abilita \"Google Drive API\". 2) Schermata consenso OAuth: Esterno, aggiungi la tua Gmail come utente di test. 3) Credenziali, ID client OAuth, Applicazione web, Origini JavaScript autorizzate = indirizzo GitHub Pages (https://USER.github.io). 4) Incolla qui il Client ID. I dati vanno nel tuo Drive, cartella \"Gym Tracker\"."],
 g_ok:["Synced with Google Drive","Sincronizzato con Google Drive"],
 g_need:["Tap to sync with Google","Tocca per sincronizzare con Google"],
 g_cid_need:["Paste your Client ID first.","Incolla prima il Client ID."],
 g_denied:["Google sign-in failed or was cancelled.","Accesso Google fallito o annullato."],
-r_title:["REMINDERS","PROMEMORIA"],
-r_note:["Reminders are created in your Google Calendar, so they ring even when this app is closed. Keep notifications on in the Google Calendar app. Open this app now and then: it renews them (3 days ahead for water, 7 for workouts).","I promemoria vengono creati nel tuo Google Calendar, quindi suonano anche con l'app chiusa. Tieni attive le notifiche nell'app Google Calendar. Apri ogni tanto questa app: li rinnova (3 giorni avanti per l'acqua, 7 per gli allenamenti)."],
-r_water:["Drink water","Bere acqua"],
-r_every:["Every","Ogni"],
-r_min:["{0} min","{0} min"],
-r_from:["From","Dalle"],
-r_to:["Until","Alle"],
-r_wrk:["Workout reminder","Promemoria allenamento"],
-r_time:["Time","Ora"],
-r_days:["Days","Giorni"],
-r_apply:["Update reminders now","Aggiorna promemoria ora"],
-r_done:["Reminders updated ({0})","Promemoria aggiornati ({0})"],
-r_conn:["Connect Google first.","Collega prima Google."],
-r_water_t:["Drink water","Bevi acqua"],
-r_wrk_t:["Time to train","Ora di allenarti"],
-r_cal:["Reminders need Calendar permission: reconnect Google and accept all.","I promemoria richiedono il permesso Calendar: ricollega Google e accetta tutto."],
 st_ab_w:["W","R"],
 st_ab_d:["D","D"],
 st_ab_f:["F","C"],
@@ -290,7 +274,7 @@ const WDAYS_L={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','
 const MONTHS_L={en:['January','February','March','April','May','June','July','August','September','October','November','December'],it:['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre']};
 let WDAYS=WDAYS_L.en,MONTHS=MONTHS_L.en,LOC='en-GB';
 function setLang(){const it=D.settings.lang==='it';WDAYS=WDAYS_L[it?'it':'en'];MONTHS=MONTHS_L[it?'it':'en'];LOC=it?'it-IT':'en-GB';document.documentElement.lang=it?'it':'en'}
-const VER='3.1',APP='GYM TRACKER v'+VER,K='gymtracker.v2',KS='gymtracker.v2.snaps',K1='gymtracker.v1';
+const VER='3.2',APP='GYM TRACKER v'+VER,K='gymtracker.v2',KS='gymtracker.v2.snaps',K1='gymtracker.v1';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -326,7 +310,7 @@ function defRoutines(ex){
   const mk=(name,l)=>({id:uid(),name,items:l.map(n=>({ex:id(n),sets:3})).filter(i=>i.ex)});
   return[mk('Push',['Bench Press','Overhead Press','Incline Dumbbell Press','Lateral Raise','Triceps Pushdown']),mk('Pull',['Deadlift','Pull-ups','Barbell Row','Face Pull','Barbell Curl']),mk('Legs',['Squat','Romanian Deadlift','Leg Press','Leg Curl','Calf Raise'])];
 }
-function blank(){const b={v:2,updated:0,profile:{name:''},settings:{pal:'gold',bg:'midnight',goal:3,rest:90,auto:true,vib:true,snd:true,alv:3,alen:5,kal:true,wat:{on:false,every:60,from:'09:00',to:'21:00'},wrk:{on:false,time:'18:00',days:[0,2,4]},bk:14,done:false,lang:(navigator.language||'').toLowerCase().startsWith('it')?'it':'en'},exercises:defLib(),libV:4,routines:[],workouts:[],weights:[],active:null,lastBackup:0};b.routines=defRoutines(b.exercises);return b}
+function blank(){const b={v:2,updated:0,profile:{name:''},settings:{pal:'gold',bg:'midnight',goal:3,rest:90,auto:true,vib:true,snd:true,alv:3,alen:5,kal:true,bk:14,done:false,lang:(navigator.language||'').toLowerCase().startsWith('it')?'it':'en'},exercises:defLib(),libV:4,routines:[],workouts:[],weights:[],active:null,lastBackup:0};b.routines=defRoutines(b.exercises);return b}
 const valid=x=>x&&typeof x==='object'&&Array.isArray(x.workouts);
 function migrate(x){
   const b=blank();
@@ -1026,12 +1010,12 @@ document.addEventListener('click',async e=>{
   R();
 });
 
-/* ---------- Google Drive sync + Calendar reminders ---------- */
-const KG='gymtracker.g',SC={d:'https://www.googleapis.com/auth/drive.file',c:'https://www.googleapis.com/auth/calendar.events'},DEF_CID='1028381097582-o22btg2qd67fam8ckuunjrh14o18ah4j.apps.googleusercontent.com';
+/* ---------- Google Drive sync (drive.file scope: the app only sees the file it created) ---------- */
+const KG='gymtracker.g',SC={d:'https://www.googleapis.com/auth/drive.file'},DEF_CID='1028381097582-o22btg2qd67fam8ckuunjrh14o18ah4j.apps.googleusercontent.com';
 let GS=(()=>{try{return Object.assign({cid:DEF_CID,on:false,fid:'',dir:'',last:0,err:'',rsig:'',rlast:0,cal:false},JSON.parse(localStorage.getItem(KG)||'{}'))}catch(e){return{cid:DEF_CID,on:false,fid:'',dir:'',last:0,err:'',rsig:'',rlast:0,cal:false}}})();
 if(!GS.cid)GS.cid=DEF_CID;
 const gSave=()=>{try{localStorage.setItem(KG,JSON.stringify(GS))}catch(e){}};
-const TK={d:{t:null,x:0},c:{t:null,x:0}};let TC=null,gBusy=0,gTimer=0;
+const TK={d:{t:null,x:0}};let TC=null,gBusy=0,gTimer=0;
 const gHttps=()=>location.protocol==='https:';
 function gLoad(){return new Promise((res,rej)=>{if(window.google&&google.accounts)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=()=>rej(new Error('offline'));document.head.appendChild(s)})}
 /* access token (Google Identity Services). inter=true may open the Google popup. */
@@ -1040,13 +1024,13 @@ async function gToken(inter,k){
   await gLoad();
   return new Promise(res=>{
     try{
-      TC=google.accounts.oauth2.initTokenClient({client_id:GS.cid,scope:SC[k],callback:r=>{if(r&&r.access_token){TK[k]={t:r.access_token,x:Date.now()+(r.expires_in||3600)*1000};if(k==='c')GS.cal=true;res(r.access_token)}else res(null)},error_callback:()=>res(null)});
-      TC.requestAccessToken({prompt:inter?((k==='c'?GS.cal:GS.on)?'':'consent'):'none'});
+      TC=google.accounts.oauth2.initTokenClient({client_id:GS.cid,scope:SC[k],callback:r=>{if(r&&r.access_token){TK[k]={t:r.access_token,x:Date.now()+(r.expires_in||3600)*1000};res(r.access_token)}else res(null)},error_callback:()=>res(null)});
+      TC.requestAccessToken({prompt:inter?(GS.on?'':'consent'):'none'});
     }catch(e){res(null)}
   });
 }
 async function gApi(url,opt,retry){
-  const k=url.includes('/calendar/')?'c':'d';opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+TK[k].t},opt.headers||{});
+  const k='d';opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+TK[k].t},opt.headers||{});
   const r=await fetch(url,opt);
   if(r.status===401&&!retry){TK[k].t=null;if(await gToken(false,k))return gApi(url,opt,1)}
   if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}
@@ -1101,76 +1085,33 @@ async function gSync(inter){
     }
     GS.last=Date.now();gSave();
     if(inter)toast(tr('g_ok'),'ok');
-    gRemind(false);
   }catch(e){GS.err=e.message==='offline'?'offline':e.message}
   finally{gBusy=0;gSave();if(S.view==='set')R()}
 }
 function gQueue(){if(!GS.on||!GS.cid||!gHttps())return;clearTimeout(gTimer);gTimer=setTimeout(()=>{if(TK.d.t&&Date.now()<TK.d.x-60000)gSync(false)},8000)}
-/* reminders: individual Google Calendar events (popup at start), tagged so they can be replaced */
-const CAL='https://www.googleapis.com/calendar/v3/calendars/primary/events';
-const hm=s=>{const p=String(s||'0:0').split(':');return(+p[0]||0)*60+(+p[1]||0)};
-function remList(){
-  const s=D.settings,out=[],now=Date.now(),t0=today();
-  if(s.wat&&s.wat.on){const a=hm(s.wat.from),z=hm(s.wat.to),st=Math.max(15,s.wat.every||60);for(let d=0;d<3;d++)for(let m=a;m<=z;m+=st)out.push({t:tr('r_water_t'),d:addD(t0,d),m})}
-  if(s.wrk&&s.wrk.on){for(let d=0;d<7;d++){const iso=addD(t0,d);if((s.wrk.days||[]).includes(dow(iso)))out.push({t:tr('r_wrk_t'),d:iso,m:hm(s.wrk.time)})}}
-  return out.filter(x=>toD(x.d).setHours(0,x.m,0,0)>now+60000);
-}
-async function gRemind(force){
-  const s=D.settings;if(!GS.on||!(s.wat&&s.wat.on||s.wrk&&s.wrk.on||GS.rsig)||(!force&&!GS.cal))return;
-  const sig=JSON.stringify([s.wat,s.wrk,s.lang]);
-  if(!force&&sig===GS.rsig&&Date.now()-GS.rlast<12*36e5)return;
-  try{
-    if(!await gToken(force,'c')){if(force)GS.err=tr('r_cal');return}
-    const q='?privateExtendedProperty='+encodeURIComponent('gymtracker=1')+'&timeMin='+encodeURIComponent(new Date().toISOString())+'&maxResults=250&fields=items(id)';
-    const old=(await(await gApi(CAL+q)).json()).items||[];
-    for(const e of old)await gApi(CAL+'/'+e.id,{method:'DELETE'}).catch(()=>{});
-    const tz=Intl.DateTimeFormat().resolvedOptions().timeZone,ev=remList();let n=0;
-    for(const x of ev){
-      const f=m=>x.d+'T'+pad(Math.floor(m/60))+':'+pad(m%60)+':00';
-      await gApi(CAL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({summary:x.t,start:{dateTime:f(x.m),timeZone:tz},end:{dateTime:f(x.m+5),timeZone:tz},reminders:{useDefault:false,overrides:[{method:'popup',minutes:0}]},extendedProperties:{private:{gymtracker:'1'}}})});n++;
-    }
-    GS.rsig=sig;GS.rlast=Date.now();GS.err='';gSave();if(force)toast(tr('r_done',n),'ok');
-  }catch(e){GS.err=e.status===403?tr('r_cal'):e.message;gSave()}
-  if(S.view==='set')R();
-}
 /* ---------- UI ---------- */
 function gStatus(){
   if(gBusy)return tr('g_busy');if(GS.err)return tr('g_err',GS.err);
   return GS.last?tr('g_last',new Date(GS.last).toLocaleString(LOC)):tr('g_never');
 }
 function googleSection(){
-  const s=D.settings,w=s.wat||{},k=s.wrk||{},row=(l,c,sub)=>`<div class="li"><div><b>${l}</b>${sub?`<small>${sub}</small>`:''}</div>${c}</div>`;
-  const tg=(key,on)=>`<button class="tg${on?' on':''}" data-a="rtg" data-k="${key}"><i></i></button>`;
+  const row=(l,c,sub)=>`<div class="li"><div><b>${l}</b>${sub?`<small>${sub}</small>`:''}</div>${c}</div>`;
   let h=`<div class="lbl">${tr('g_title')}</div><div class="card list">`;
   if(!gHttps())h+=`<div class="li"><small>${tr('g_https')}</small></div>`;
   h+=`<div class="li" style="display:block"><small>${tr('g_cid')}</small><input data-in="gcid" value="${esc(GS.cid)}" placeholder="1234…apps.googleusercontent.com" autocomplete="off" style="margin-top:6px"></div>`;
   h+=row(GS.on?tr('g_syncnow'):tr('g_connect'),`<button class="btn sm" data-a="gsync">${ic('repeat',15)}</button>`,gStatus());
   if(GS.on)h+=row(tr('g_disc'),`<button class="btn ghost sm" data-a="gdisc">${ic('x',15)}</button>`);
   h+=`<div class="li"><small>${tr('g_help')}</small></div></div>`;
-  h+=`<div class="lbl">${tr('r_title')}</div><div class="card list"><div class="li"><small>${tr('r_note')}</small></div>`;
-  h+=row(tr('r_water'),tg('wat',w.on))+(w.on?row(tr('r_every'),`<select data-in="watev" style="width:auto">${[30,45,60,90,120,180].map(v=>`<option value="${v}"${(w.every||60)===v?' selected':''}>${tr('r_min',v)}</option>`).join('')}</select>`)+row(tr('r_from'),`<input type="time" data-in="watfr" value="${w.from||'09:00'}" style="width:auto">`)+row(tr('r_to'),`<input type="time" data-in="watto" value="${w.to||'21:00'}" style="width:auto">`):'');
-  h+=row(tr('r_wrk'),tg('wrk',k.on))+(k.on?row(tr('r_time'),`<input type="time" data-in="wrkt" value="${k.time||'18:00'}" style="width:auto">`)+`<div class="li" style="display:block"><small>${tr('r_days')}</small><div class="chips">${[0,1,2,3,4,5,6].map(i=>`<button class="chip${(k.days||[]).includes(i)?' on':''}" data-a="rday" data-i="${i}">${WDAYS[(i+1)%7].slice(0,3)}</button>`).join('')}</div></div>`:'');
-  h+=row(tr('r_apply'),`<button class="btn ghost sm" data-a="gapply">${ic('clock',15)}</button>`)+'</div>';
   return h;
 }
 const gBanner=()=>GS.on&&GS.need&&gHttps()?`<div class="ins wn"><span class="ii">${ic('repeat',18)}</span><div><b>${tr('g_need')}</b><button class="btn sm" data-a="gsync" style="margin-top:8px">${tr('g_syncnow')}</button></div></div>`:'';
-document.addEventListener('input',e=>{if(e.target.dataset.in==='gcid'){GS.cid=e.target.value.trim();TK.d={t:null,x:0};TK.c={t:null,x:0};gSave()}});
-document.addEventListener('change',e=>{
-  const t=e.target,k=t.dataset.in,s=D.settings;if(!k)return;
-  if(k==='watev')s.wat.every=+t.value;else if(k==='watfr')s.wat.from=t.value;else if(k==='watto')s.wat.to=t.value;else if(k==='wrkt')s.wrk.time=t.value;else return;
-  save();
-});
+document.addEventListener('input',e=>{if(e.target.dataset.in==='gcid'){GS.cid=e.target.value.trim();TK.d={t:null,x:0};gSave()}});
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,s=D.settings;
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='gsync'){
     if(!GS.cid){toast(tr('g_cid_need'),'err');return}if(!gHttps()){toast(tr('g_https'),'err');return}
-    await gSync(true);if(GS.last&&!GS.err){GS.on=true;gSave();gRemind(false)}R();
-  }else if(a==='gdisc'){try{google.accounts.oauth2.revoke(TK.d.t)}catch(x){}GS.on=false;GS.fid='';GS.dir='';GS.rsig='';GS.cal=false;TK.d={t:null,x:0};TK.c={t:null,x:0};gSave();R()}
-  else if(a==='rtg'){const k=b.dataset.k;if(!s[k].on&&!GS.on){toast(tr('r_conn'),'err');return}s[k].on=!s[k].on;save();R();if(s[k].on&&!GS.cal){if(await gToken(true,'c'))gRemind(true);else toast(tr('r_cal'),'err');gSave();R()}}
-  else if(a==='rday'){const d=s.wrk.days||(s.wrk.days=[]),i=+b.dataset.i,k=d.indexOf(i);if(k>=0)d.splice(k,1);else d.push(i);save();R()}
-  else if(a==='gapply'){
-    if(!GS.on){toast(tr('r_conn'),'err');return}await gRemind(true);R();
-  }
+    await gSync(true);if(GS.last&&!GS.err){GS.on=true;gSave()}R();
+  }else if(a==='gdisc'){try{google.accounts.oauth2.revoke(TK.d.t)}catch(x){}GS.on=false;GS.fid='';GS.dir='';TK.d={t:null,x:0};gSave();R()}
 });
 /* ---------- Startup ---------- */
 theme();appIcon();snap();R();
