@@ -1,4 +1,4 @@
-<!-- GYM TRACKER v3.0 -->
+<!-- GYM TRACKER v3.1 -->
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -290,7 +290,7 @@ const WDAYS_L={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','
 const MONTHS_L={en:['January','February','March','April','May','June','July','August','September','October','November','December'],it:['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre']};
 let WDAYS=WDAYS_L.en,MONTHS=MONTHS_L.en,LOC='en-GB';
 function setLang(){const it=D.settings.lang==='it';WDAYS=WDAYS_L[it?'it':'en'];MONTHS=MONTHS_L[it?'it':'en'];LOC=it?'it-IT':'en-GB';document.documentElement.lang=it?'it':'en'}
-const VER='3.0',APP='GYM TRACKER v'+VER,K='gymtracker.v2',KS='gymtracker.v2.snaps',K1='gymtracker.v1';
+const VER='3.1',APP='GYM TRACKER v'+VER,K='gymtracker.v2',KS='gymtracker.v2.snaps',K1='gymtracker.v1';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1027,27 +1027,28 @@ document.addEventListener('click',async e=>{
 });
 
 /* ---------- Google Drive sync + Calendar reminders ---------- */
-const KG='gymtracker.g',SCOPE='https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/calendar.events';
-let GS=(()=>{try{return Object.assign({cid:'',on:false,fid:'',dir:'',last:0,err:'',rsig:'',rlast:0},JSON.parse(localStorage.getItem(KG)||'{}'))}catch(e){return{cid:'',on:false,fid:'',dir:'',last:0,err:'',rsig:'',rlast:0}}})();
+const KG='gymtracker.g',SC={d:'https://www.googleapis.com/auth/drive.file',c:'https://www.googleapis.com/auth/calendar.events'},DEF_CID='1028381097582-o22btg2qd67fam8ckuunjrh14o18ah4j.apps.googleusercontent.com';
+let GS=(()=>{try{return Object.assign({cid:DEF_CID,on:false,fid:'',dir:'',last:0,err:'',rsig:'',rlast:0,cal:false},JSON.parse(localStorage.getItem(KG)||'{}'))}catch(e){return{cid:DEF_CID,on:false,fid:'',dir:'',last:0,err:'',rsig:'',rlast:0,cal:false}}})();
+if(!GS.cid)GS.cid=DEF_CID;
 const gSave=()=>{try{localStorage.setItem(KG,JSON.stringify(GS))}catch(e){}};
-let GT=null,GTexp=0,TC=null,gBusy=0,gTimer=0;
+const TK={d:{t:null,x:0},c:{t:null,x:0}};let TC=null,gBusy=0,gTimer=0;
 const gHttps=()=>location.protocol==='https:';
 function gLoad(){return new Promise((res,rej)=>{if(window.google&&google.accounts)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=()=>rej(new Error('offline'));document.head.appendChild(s)})}
 /* access token (Google Identity Services). inter=true may open the Google popup. */
-async function gToken(inter){
-  if(GT&&Date.now()<GTexp-60000)return GT;
+async function gToken(inter,k){
+  k=k||'d';if(TK[k].t&&Date.now()<TK[k].x-60000)return TK[k].t;
   await gLoad();
   return new Promise(res=>{
     try{
-      TC=google.accounts.oauth2.initTokenClient({client_id:GS.cid,scope:SCOPE,callback:r=>{if(r&&r.access_token){GT=r.access_token;GTexp=Date.now()+(r.expires_in||3600)*1000;res(GT)}else res(null)},error_callback:()=>res(null)});
-      TC.requestAccessToken({prompt:inter?(GS.on?'':'consent'):'none'});
+      TC=google.accounts.oauth2.initTokenClient({client_id:GS.cid,scope:SC[k],callback:r=>{if(r&&r.access_token){TK[k]={t:r.access_token,x:Date.now()+(r.expires_in||3600)*1000};if(k==='c')GS.cal=true;res(r.access_token)}else res(null)},error_callback:()=>res(null)});
+      TC.requestAccessToken({prompt:inter?((k==='c'?GS.cal:GS.on)?'':'consent'):'none'});
     }catch(e){res(null)}
   });
 }
 async function gApi(url,opt,retry){
-  opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+GT},opt.headers||{});
+  const k=url.includes('/calendar/')?'c':'d';opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+TK[k].t},opt.headers||{});
   const r=await fetch(url,opt);
-  if(r.status===401&&!retry){GT=null;if(await gToken(false))return gApi(url,opt,1)}
+  if(r.status===401&&!retry){TK[k].t=null;if(await gToken(false,k))return gApi(url,opt,1)}
   if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}
   return r;
 }
@@ -1104,7 +1105,7 @@ async function gSync(inter){
   }catch(e){GS.err=e.message==='offline'?'offline':e.message}
   finally{gBusy=0;gSave();if(S.view==='set')R()}
 }
-function gQueue(){if(!GS.on||!GS.cid||!gHttps())return;clearTimeout(gTimer);gTimer=setTimeout(()=>{if(GT&&Date.now()<GTexp-60000)gSync(false)},8000)}
+function gQueue(){if(!GS.on||!GS.cid||!gHttps())return;clearTimeout(gTimer);gTimer=setTimeout(()=>{if(TK.d.t&&Date.now()<TK.d.x-60000)gSync(false)},8000)}
 /* reminders: individual Google Calendar events (popup at start), tagged so they can be replaced */
 const CAL='https://www.googleapis.com/calendar/v3/calendars/primary/events';
 const hm=s=>{const p=String(s||'0:0').split(':');return(+p[0]||0)*60+(+p[1]||0)};
@@ -1115,10 +1116,11 @@ function remList(){
   return out.filter(x=>toD(x.d).setHours(0,x.m,0,0)>now+60000);
 }
 async function gRemind(force){
-  const s=D.settings;if(!GS.on||!GT||!(s.wat&&s.wat.on||s.wrk&&s.wrk.on||GS.rsig))return;
+  const s=D.settings;if(!GS.on||!(s.wat&&s.wat.on||s.wrk&&s.wrk.on||GS.rsig)||(!force&&!GS.cal))return;
   const sig=JSON.stringify([s.wat,s.wrk,s.lang]);
   if(!force&&sig===GS.rsig&&Date.now()-GS.rlast<12*36e5)return;
   try{
+    if(!await gToken(force,'c')){if(force)GS.err=tr('r_cal');return}
     const q='?privateExtendedProperty='+encodeURIComponent('gymtracker=1')+'&timeMin='+encodeURIComponent(new Date().toISOString())+'&maxResults=250&fields=items(id)';
     const old=(await(await gApi(CAL+q)).json()).items||[];
     for(const e of old)await gApi(CAL+'/'+e.id,{method:'DELETE'}).catch(()=>{});
@@ -1152,7 +1154,7 @@ function googleSection(){
   return h;
 }
 const gBanner=()=>GS.on&&GS.need&&gHttps()?`<div class="ins wn"><span class="ii">${ic('repeat',18)}</span><div><b>${tr('g_need')}</b><button class="btn sm" data-a="gsync" style="margin-top:8px">${tr('g_syncnow')}</button></div></div>`:'';
-document.addEventListener('input',e=>{if(e.target.dataset.in==='gcid'){GS.cid=e.target.value.trim();GT=null;TC=null;gSave()}});
+document.addEventListener('input',e=>{if(e.target.dataset.in==='gcid'){GS.cid=e.target.value.trim();TK.d={t:null,x:0};TK.c={t:null,x:0};gSave()}});
 document.addEventListener('change',e=>{
   const t=e.target,k=t.dataset.in,s=D.settings;if(!k)return;
   if(k==='watev')s.wat.every=+t.value;else if(k==='watfr')s.wat.from=t.value;else if(k==='watto')s.wat.to=t.value;else if(k==='wrkt')s.wrk.time=t.value;else return;
@@ -1163,11 +1165,11 @@ document.addEventListener('click',async e=>{
   if(a==='gsync'){
     if(!GS.cid){toast(tr('g_cid_need'),'err');return}if(!gHttps()){toast(tr('g_https'),'err');return}
     await gSync(true);if(GS.last&&!GS.err){GS.on=true;gSave();gRemind(false)}R();
-  }else if(a==='gdisc'){try{google.accounts.oauth2.revoke(GT)}catch(x){}GS.on=false;GS.fid='';GS.dir='';GS.rsig='';GT=null;gSave();R()}
-  else if(a==='rtg'){const k=b.dataset.k;s[k].on=!s[k].on;save();R()}
+  }else if(a==='gdisc'){try{google.accounts.oauth2.revoke(TK.d.t)}catch(x){}GS.on=false;GS.fid='';GS.dir='';GS.rsig='';GS.cal=false;TK.d={t:null,x:0};TK.c={t:null,x:0};gSave();R()}
+  else if(a==='rtg'){const k=b.dataset.k;if(!s[k].on&&!GS.on){toast(tr('r_conn'),'err');return}s[k].on=!s[k].on;save();R();if(s[k].on&&!GS.cal){if(await gToken(true,'c'))gRemind(true);else toast(tr('r_cal'),'err');gSave();R()}}
   else if(a==='rday'){const d=s.wrk.days||(s.wrk.days=[]),i=+b.dataset.i,k=d.indexOf(i);if(k>=0)d.splice(k,1);else d.push(i);save();R()}
   else if(a==='gapply'){
-    if(!GS.on||!GT){toast(tr('r_conn'),'err');return}await gRemind(true);R();
+    if(!GS.on){toast(tr('r_conn'),'err');return}await gRemind(true);R();
   }
 });
 /* ---------- Startup ---------- */
