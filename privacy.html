@@ -1,0 +1,87 @@
+<!-- GYM TRACKER privacy.html v1.0 -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gym Tracker – Privacy / Informativa sulla privacy</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px 18px 60px;background:#0b0e14;color:#eef0f4}
+h1{font:600 28px Georgia,serif;color:#d4b36a}h2{font-size:18px;margin-top:28px;color:#d4b36a}
+a{color:#d4b36a}hr{border:0;border-top:1px solid #333;margin:36px 0}
+.lang{display:flex;gap:10px;margin-bottom:10px}.lang a{padding:6px 14px;border:1px solid #444;border-radius:20px;text-decoration:none}
+</style>
+</head>
+<body>
+<script>
+/* EDIT HERE: contact email shown on this page */
+const CONTACT='scrivi-qui-la-tua-email@example.com';
+</script>
+
+<div class="lang"><a href="#it">Italiano</a><a href="#en">English</a></div>
+
+<section id="it">
+<h1>Gym Tracker – Informativa sulla privacy</h1>
+<p>Ultimo aggiornamento: 04/12/2026</p>
+
+<h2>Cos'è Gym Tracker</h2>
+<p>Gym Tracker è un'app web gratuita per registrare allenamenti, record e progressi in palestra.</p>
+
+<h2>Dove sono salvati i tuoi dati</h2>
+<p>Gli allenamenti, i programmi, il peso corporeo e le impostazioni sono salvati <b>solo sul tuo dispositivo</b>, nella memoria del browser. Non abbiamo un server e non riceviamo né vediamo i tuoi dati. Non usiamo pubblicità, statistiche o strumenti di tracciamento.</p>
+
+<h2>Sincronizzazione con Google Drive (facoltativa)</h2>
+<p>Se scegli "Collega Google", l'app ti chiede di accedere con il tuo account Google e usa un solo permesso: <b>drive.file</b>. Con questo permesso l'app può vedere e modificare soltanto la cartella "Gym Tracker" e il file <i>gym-data.json</i> che l'app stessa crea nel tuo Google Drive. Non può leggere nessun altro file del tuo Drive.</p>
+<p>Il file contiene i dati dell'app (allenamenti, programmi, peso, impostazioni) ed è salvato nel tuo Drive: restano sotto il tuo controllo e noi non possiamo accedervi. L'accesso avviene direttamente dal tuo browser verso i server di Google.</p>
+<p>Non vediamo il tuo nome, il tuo indirizzo email né altre informazioni del tuo account Google e non conserviamo credenziali o token.</p>
+
+<h2>Come revocare l'accesso e cancellare i dati</h2>
+<ul>
+<li>Nell'app: Impostazioni → Scollega.</li>
+<li>Nel tuo account Google: Sicurezza → Accesso di terze parti → Gym Tracker → Rimuovi l'accesso.</li>
+<li>Per cancellare i dati: elimina la cartella "Gym Tracker" dal tuo Drive e usa "Elimina tutti i dati" nelle Impostazioni dell'app.</li>
+</ul>
+
+<h2>Condivisione con terzi</h2>
+<p>Non vendiamo né condividiamo dati con terzi. L'unico servizio esterno usato, solo se attivi la sincronizzazione, è Google (accesso e Drive). L'uso delle informazioni ricevute dalle API di Google rispetta la <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, inclusi i requisiti di Limited Use.</p>
+
+<h2>Contatti</h2>
+<p>Per domande: <span id="c1"></span></p>
+</section>
+
+<hr>
+
+<section id="en">
+<h1>Gym Tracker – Privacy Policy</h1>
+<p>Last updated: 04/12/2026</p>
+
+<h2>What Gym Tracker is</h2>
+<p>Gym Tracker is a free web app to log gym workouts, records and progress.</p>
+
+<h2>Where your data is stored</h2>
+<p>Workouts, programs, body weight and settings are saved <b>only on your device</b>, in the browser storage. There is no server and we do not receive or see your data. We use no ads, analytics or tracking.</p>
+
+<h2>Google Drive sync (optional)</h2>
+<p>If you choose "Connect Google", the app asks you to sign in with your Google account and uses a single permission: <b>drive.file</b>. With it, the app can only see and edit the "Gym Tracker" folder and the <i>gym-data.json</i> file that the app itself creates in your Google Drive. It cannot read any other file in your Drive.</p>
+<p>The file contains the app data (workouts, programs, weight, settings) and lives in your Drive: it stays under your control and we cannot access it. Access goes directly from your browser to Google's servers.</p>
+<p>We do not see your name, email address or any other Google account information, and we do not store credentials or tokens.</p>
+
+<h2>How to revoke access and delete data</h2>
+<ul>
+<li>In the app: Settings → Disconnect.</li>
+<li>In your Google account: Security → Third-party access → Gym Tracker → Remove access.</li>
+<li>To delete data: delete the "Gym Tracker" folder from your Drive and use "Delete all data" in the app Settings.</li>
+</ul>
+
+<h2>Sharing with third parties</h2>
+<p>We do not sell or share data with third parties. The only external service used, only if you turn on sync, is Google (sign-in and Drive). Use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>Contact</h2>
+<p>Questions: <span id="c2"></span></p>
+</section>
+
+<script>
+['c1','c2'].forEach(function(i){var a=document.createElement('a');a.href='mailto:'+CONTACT;a.textContent=CONTACT;document.getElementById(i).appendChild(a)});
+</script>
+</body>
+</html>
