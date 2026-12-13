@@ -1,4 +1,4 @@
-<!-- GYM TRACKER v2.5 - body style moved to Settings; v2.4 - smooth 60fps animated timers; v2.3 14 timer styles; v2.2 20 timer styles; v2.1 10 timer styles; v2.0 plans, big timer, machine weights, grips/hands/bands, cardio level/speed/incline, 5 body render styles -->
+<!-- GYM TRACKER v2.6 - body styles removed (classic only); v2.4 - smooth 60fps animated timers; v2.3 14 timer styles; v2.2 20 timer styles; v2.1 10 timer styles; v2.0 plans, big timer, machine weights, grips/hands/bands, cardio level/speed/incline, 5 body render styles -->
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -255,7 +255,6 @@ ex_rest:["Rest for this exercise","Recupero per questo esercizio"],
 ex_rest0:["Default","Predefinito"],
 sg_up:["Try {0} kg today (last time every set had 10+ reps)","Prova {0} kg oggi (l'ultima volta tutte le serie da 10+ rip)"],
 sg_same:["Keep {0} kg and add 1 rep per set","Resta a {0} kg e aggiungi 1 rip per serie"],
-mst_t:["Body style","Stile del corpo"],
 mst_1:["Classic","Classico"],
 mst_2:["Mannequin","Manichino"],
 mst_3:["Neon","Neon"],
@@ -355,7 +354,7 @@ const WDAYS_L={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','
 const MONTHS_L={en:['January','February','March','April','May','June','July','August','September','October','November','December'],it:['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre']};
 let WDAYS=WDAYS_L.en,MONTHS=MONTHS_L.en,LOC='en-GB';
 function setLang(){const it=D.settings.lang==='it';WDAYS=WDAYS_L[it?'it':'en'];MONTHS=MONTHS_L[it?'it':'en'];LOC=it?'it-IT':'en-GB';document.documentElement.lang=it?'it':'en'}
-const VER='2.5',APP='GYM TRACKER v'+VER,K='gymtracker.v2',KS='gymtracker.v2.snaps',K1='gymtracker.v1';
+const VER='2.6',APP='GYM TRACKER v'+VER,K='gymtracker.v2',KS='gymtracker.v2.snaps',K1='gymtracker.v1';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -393,7 +392,7 @@ function defRoutines(ex){
   const mk=(name,l)=>({id:uid(),name,items:l.map(n=>({ex:id(n),sets:3})).filter(i=>i.ex)});
   return[mk('Push',['Bench Press','Overhead Press','Incline Dumbbell Press','Lateral Raise','Triceps Pushdown']),mk('Pull',['Deadlift','Pull-ups','Barbell Row','Face Pull','Barbell Curl']),mk('Legs',['Squat','Romanian Deadlift','Leg Press','Leg Curl','Calf Raise'])];
 }
-function blank(){const b={v:2,updated:0,profile:{name:''},settings:{pal:'gold',bg:'midnight',goal:3,rest:90,auto:true,vib:true,snd:true,alv:3,alen:5,kal:true,tbig:true,mst:1,ck:['water','kcal','prot','fib','carb'],ckc:[],bk:14,done:false,lang:(navigator.language||'').toLowerCase().startsWith('it')?'it':'en'},exercises:defLib(),libV:7,plans:[{id:'p0',name:'Main'}],plan:'p0',routines:[],workouts:[],weights:[],checks:{},meas:[],active:null,lastBackup:0};b.routines=defRoutines(b.exercises).map(r=>Object.assign(r,{plan:'p0'}));return b}
+function blank(){const b={v:2,updated:0,profile:{name:''},settings:{pal:'gold',bg:'midnight',goal:3,rest:90,auto:true,vib:true,snd:true,alv:3,alen:5,kal:true,tbig:true,ck:['water','kcal','prot','fib','carb'],ckc:[],bk:14,done:false,lang:(navigator.language||'').toLowerCase().startsWith('it')?'it':'en'},exercises:defLib(),libV:7,plans:[{id:'p0',name:'Main'}],plan:'p0',routines:[],workouts:[],weights:[],checks:{},meas:[],active:null,lastBackup:0};b.routines=defRoutines(b.exercises).map(r=>Object.assign(r,{plan:'p0'}));return b}
 const valid=x=>x&&typeof x==='object'&&Array.isArray(x.workouts);
 function migrate(x){
   const b=blank();
@@ -904,7 +903,7 @@ ${ckSettings()}
 <div class="lbl">${tr('workout_s')}</div><div class="card list">
 ${row(tr('weekly_goal'),`<div class="stp"><button data-a="goal" data-d="-1">−</button><b>${s.goal}</b><button data-a="goal" data-d="1">+</button></div>`,tr('goal_sub'))}
 ${row(tr('def_rest'),`<select data-in="rest" style="width:auto">${[30,45,60,90,120,150,180,240].map(v=>`<option value="${v}"${s.rest===v?' selected':''}>${v>=120?v/60+' min':v+' s'}</option>`).join('')}</select>`)}
-${row(tr('auto_rest'),tg('auto'),tr('auto_rest_s'))}${row(tr('tm_big'),tg('tbig'),tr('tm_big_s'))}${row(tr('mst_t'),`<select data-in="mstsel" style="width:auto">${[1,2,3,4,5].map(n=>`<option value="${n}"${(D.settings.mst||1)===n?' selected':''}>${tr('mst_'+n)}</option>`).join('')}</select>`)}${row(tr('tm_style'),`<button class="btn ghost sm" data-a="tsopen">${TS.indexOf(D.settings.tst)+1||1}/14</button>`)}${row(tr('vibration'),tg('vib'))}</div>
+${row(tr('auto_rest'),tg('auto'),tr('auto_rest_s'))}${row(tr('tm_big'),tg('tbig'),tr('tm_big_s'))}${row(tr('tm_style'),`<button class="btn ghost sm" data-a="tsopen">${TS.indexOf(D.settings.tst)+1||1}/14</button>`)}${row(tr('vibration'),tg('vib'))}</div>
 <div class="lbl">${tr('s_alarm')}</div><div class="card list">${row(tr('sound'),tg('snd'))}${row(tr('alarm_vol'),`<select data-in="alv" style="width:auto">${[1,2,3,4].map(v=>`<option value="${v}"${(s.alv||3)===v?' selected':''}>${tr('vol'+v)}</option>`).join('')}</select>`)}${row(tr('alarm_len'),`<select data-in="alen" style="width:auto">${[3,5,10,20,30].map(v=>`<option value="${v}"${(s.alen||5)===v?' selected':''}>${tr('sec',v)}</option>`).join('')}</select>`)}${row(tr('kal'),tg('kal'),tr('kal_s'))}${row(tr('alarm_test'),`<button class="btn ghost sm" data-a="rtest">${ic('clock',15)}</button>`)}</div>
 ${googleSection()}
 <div class="lbl">${tr('data_backup')}</div><div class="card list">
@@ -1050,7 +1049,6 @@ document.addEventListener('change',e=>{
   if(k==='pe'){S.pe=t.value;R()}
   else if(k==='rest'){D.settings.rest=+t.value;save()}
   else if(k==='exrs'){tp().rs=+t.value}
-  else if(k==='mstsel'){D.settings.mst=+t.value;save();R()}
   else if(k==='bk'){D.settings.bk=+t.value;save()}
   else if(k==='alv'||k==='alen'){D.settings[k]=+t.value;save()}
   else if(k==='an'){S.an=t.value;R()}
@@ -1460,40 +1458,20 @@ function mmLoad(k){
     const lut=new Uint8Array(21*256);for(let i=0;i<21;i++)for(let v=0;v<256;v++)lut[i*256+v]=Math.max(0,Math.min(255,(v-nm[i][0])/(nm[i][1]-nm[i][0])*255));
     MMA[k].lut=lut;MMA[k].g=g;MMA[k].y=y;if(mmKey()===k)paintMap()});
 }
-function mmEdge(A){const W=A.w,H=A.h,g=A.g,E=new Uint8Array(W*H),d=4;
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x;if(g[p*4]<110)continue;
-    const l=x<d||g[(p-d)*4]<60,r=x>=W-d||g[(p+d)*4]<60,u=y<d||g[(p-d*W)*4]<60,b=y>=H-d||g[(p+d*W)*4]<60;if(l||r||u||b)E[p]=1}
-  return E}
 function paintMap(){
   const cv=$('#mmc');if(!cv)return;const k=mmKey(),A=MMA[k];if(!A||!A.g){mmLoad(k);return}
-  const days=S.mr==='30'?30:7,dt=mmData(days),dark=(BG[D.settings.bg]||BG.midnight).dark,st=dark?(D.settings.mst||1):1;
+  const days=S.mr==='30'?30:7,dt=mmData(days),dark=(BG[D.settings.bg]||BG.midnight).dark;
   const L=[],on=[];
   for(let i=1;i<21;i++){const v=((dt[MMK[i]]||{}).v||0)*7/days,h=mmCol(v);L[i]=[1,3,5].map(j=>parseInt(h.slice(j,j+2),16));on[i]=v>0}
-  const SF=[1,3,5].map(j=>parseInt(mmCol(7).slice(j,j+2),16));
-  cv.style.filter=!dark?'drop-shadow(0 10px 15px rgba(70,50,20,.42)) drop-shadow(0 3px 4px rgba(70,50,20,.34))':st===2?'drop-shadow(0 0 9px rgba(90,120,255,.38)) drop-shadow(0 14px 18px rgba(0,0,0,.8))':st===3?'drop-shadow(0 0 14px rgba('+SF[0]+','+SF[1]+','+SF[2]+',.55)) drop-shadow(0 6px 8px rgba(0,0,0,.7))':st===5?'drop-shadow(0 0 9px rgba(80,200,255,.4))':'drop-shadow(0 12px 16px rgba(0,0,0,.8)) drop-shadow(0 3px 4px rgba(0,0,0,.7))';
-  if(st>1&&!A.E)A.E=mmEdge(A);
-  const E=st>1?A.E:null,N=dark?[44,49,58]:[226,222,212],sid=S.mk?MMK.indexOf(S.mk):-1,W=A.w,H=A.h,g=A.g,y=A.y,x=cv.getContext('2d'),im=x.createImageData(W,H),o=im.data;
+  cv.style.filter=dark?'drop-shadow(0 12px 16px rgba(0,0,0,.8)) drop-shadow(0 3px 4px rgba(0,0,0,.7))':'drop-shadow(0 10px 15px rgba(70,50,20,.42)) drop-shadow(0 3px 4px rgba(70,50,20,.34))';
+  const SF=[1,3,5].map(j=>parseInt(mmCol(7).slice(j,j+2),16)),N=dark?[44,49,58]:[226,222,212],sid=S.mk?MMK.indexOf(S.mk):-1,W=A.w,H=A.h,g=A.g,y=A.y,x=cv.getContext('2d'),im=x.createImageData(W,H),o=im.data;
   for(let p=0,n=W*H;p<n;p++){
     const q=p*4,a=g[q];if(!a){continue}
-    const id=g[q+1],w=g[q+2]/255,Y=A.lut[id*256+y[q]]/255,M=id&&w>0,sel=id===sid,act=M&&(on[id]||sel),c=M?((sel&&!on[id])?SF:L[id]):null,e=E?E[p]:0;let r=N[0],gg=N[1],b=N[2],al=a;
-    if(st===1){
-      if(M){const t=dark?(sel?.5+.55*Y:on[id]?.2+.9*Y:.16+.55*Y):((on[id]||sel)?.5+.6*Y:.5+.4*Y);r+=(c[0]*t-r)*w;gg+=(c[1]*t-gg)*w;b+=(c[2]*t-b)*w}
-    }else if(st===2){
-      if(M){const t=act?.5+.8*Y:.34+.95*Y,B=act?c:[178,182,192];r=B[0]*t;gg=B[1]*t;b=B[2]*t;if(act&&Y>.85){const s=(Y-.85)*2.2;r+=s*90;gg+=s*90;b+=s*90}}else{r=70;gg=74;b=82}
-      if(e){r+=(105-r)*.8;gg+=(135-gg)*.8;b+=(255-b)*.8}
-    }else if(st===3){
-      if(M){if(act){const t=.6+1.1*Y;r=c[0]*t;gg=c[1]*t;b=c[2]*t}else{const t=.5+.8*Y;r=36*t;gg=42*t;b=54*t}}else{r=22;gg=26;b=34}
-      if(e){if(act){r+=(255-r)*.55;gg+=(255-gg)*.55;b+=(255-b)*.55}else{r+=(78-r)*.6;gg+=(92-gg)*.6;b+=(130-b)*.6}}
-    }else if(st===4){
-      if(M){const t=.3+.95*Math.pow(Y,1.3),B=act?c:[204,170,142];r=B[0]*t;gg=B[1]*t;b=B[2]*t;if(Y>.8){const s=(Y-.8)/.2*60;r+=s;gg+=s;b+=s}}else{r=110;gg=90;b=76}
-      if(e){r*=.6;gg*=.6;b*=.6}
-    }else{
-      const ln=Math.pow(1-Y,2.2);
-      if(M){if(act){r=c[0]*.45+90*ln;gg=c[1]*.45+190*ln;b=c[2]*.45+255*ln}else{r=8+70*ln;gg=30+170*ln;b=60+190*ln}}else{r=8;gg=30;b=60}
-      if(e){r+=(130-r)*.9;gg+=(225-gg)*.9;b+=(255-b)*.9}else al=Math.round(a*.62)
-    }
-    if(sid>=0&&!sel){if(dark){r*=.38;gg*=.38;b*=.38}else{r+=(245-r)*.65;gg+=(241-gg)*.65;b+=(232-b)*.65}}
-    o[q]=r;o[q+1]=gg;o[q+2]=b;o[q+3]=al}
+    const id=g[q+1],w=g[q+2]/255,Y=A.lut[id*256+y[q]]/255;let r=N[0],gg=N[1],b=N[2];
+    if(id&&w>0){const sel=id===sid,c=(sel&&!on[id])?SF:L[id],t=dark?(sel?.5+.55*Y:on[id]?.2+.9*Y:.16+.55*Y):((on[id]||sel)?.5+.6*Y:.5+.4*Y);
+      r+=(c[0]*t-r)*w;gg+=(c[1]*t-gg)*w;b+=(c[2]*t-b)*w}
+    if(sid>=0&&id!==sid){if(dark){r*=.38;gg*=.38;b*=.38}else{r+=(245-r)*.65;gg+=(241-gg)*.65;b+=(232-b)*.65}}
+    o[q]=r;o[q+1]=gg;o[q+2]=b;o[q+3]=a}
   x.putImageData(im,0,0);
 }
 function mmHit(e){const cv=$('#mmc'),A=cv&&MMA[mmKey()];if(!A||!A.g)return null;const r=cv.getBoundingClientRect(),px=Math.floor((e.clientX-r.left)/r.width*A.w),py=Math.floor((e.clientY-r.top)/r.height*A.h);
@@ -1520,7 +1498,6 @@ document.addEventListener('click',e=>{
   else if(a==='cka'){const el=$('#ckn'),n=(el.value||'').trim();if(!n)return;const s=D.settings;s.ckc=s.ckc||[];s.ckc.push({id:'x'+uid(),n:n.slice(0,24)});save();R()}
   else if(a==='ckx'){const s=D.settings;s.ckc=(s.ckc||[]).filter(c=>c.id!==d.k);save();R()}
   else if(a==='mmc'){D.settings.mmc=d.v;save();R()}
-  else if(a==='mst'){D.settings.mst=+d.v;save();R()}
   else if(a==='sex'){D.profile.sex=d.v;save();R()}
   else if(a==='madd'){
     const dt=$('#md').value,v={};MK.forEach(k=>{const n=num($('#mi_'+k).value);if(n>0)v[k]=n});
